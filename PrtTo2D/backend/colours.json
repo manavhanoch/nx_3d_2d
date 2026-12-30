@@ -1,0 +1,83 @@
+[
+ {
+  "key": "green",
+  "name": "GREEN",
+  "nx": 36,
+  "rgb": [
+   0,
+   255,
+   0
+  ],
+  "area": "SHUTOFF / MATCHING AREA",
+  "remark": "NO STEP/UNDERCUT, KEEP SHARP CORNERS",
+  "functional": true,
+  "tol": {
+   "PROTO": [
+    "sr",
+    0.01
+   ],
+   "NCT": [
+    "sr",
+    0.01
+   ],
+   "CT": [
+    "sr",
+    0.007
+   ]
+  }
+ },
+ {
+  "key": "medium_steel_171",
+  "name": "MEDIUM STEEL 171",
+  "nx": 171,
+  "rgb": [
+   110,
+   152,
+   180
+  ],
+  "area": "FITTING AREA",
+  "remark": "",
+  "functional": true,
+  "tol": {
+   "PROTO": [
+    "sr",
+    0.005
+   ],
+   "NCT": [
+    "sr",
+    0.005
+   ],
+   "CT": [
+    "sr",
+    0.0025
+   ]
+  }
+ },
+ {
+  "key": "blue",
+  "name": "BLUE",
+  "nx": 211,
+  "rgb": [
+   0,
+   0,
+   255
+  ],
+  "area": "WIRE CUT POCKET",
+  "remark": "",
+  "functional": true,
+  "tol": {
+   "PROTO": [
+    "pm",
+    0.02
+   ],
+   "NCT": [
+    "pm",
+    0.01
+   ],
+   "CT": [
+    "pm",
+    0.01
+   ]
+  }
+ }
+]

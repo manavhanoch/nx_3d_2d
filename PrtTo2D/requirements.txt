@@ -1,0 +1,7 @@
+cadquery-ocp==8.0.1.1.0
+fastapi==0.168.1
+uvicorn==0.58.0
+python-multipart==0.0.34
+ezdxf==1.4.5
+reportlab==5.1.3
+numpy==2.5.5

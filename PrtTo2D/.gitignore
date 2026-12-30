@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+
+# customer title block: only for people allowed to have it
+backend/nx_converter/template.prt

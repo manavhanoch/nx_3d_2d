@@ -1,0 +1,368 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}
+
+/* Shell: sidebar, then the current page; a page is its top bar, then its body fills the rest */
+.app {
+  height: 100dvh;
+}
+
+.page-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
+/* The sidebar in the row, full height */
+.nav-slot {
+  height: 100%;
+}
+
+/* A hidden sidebar leaves a slim rail with the show button at its top; hovering the rail opens .nav-peek */
+.nav-edge {
+  align-self: stretch;
+}
+
+/* The hidden sidebar shown over the page while the pointer is on it */
+.nav-peek {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 20;
+  background: var(--color-background-body);
+  box-shadow: var(--shadow-high);
+}
+
+.page-slot.is-hidden {
+  display: none;
+}
+
+.page {
+  height: 100%;
+}
+
+.page-body {
+  flex: 1 1 0;
+  min-height: 0;
+  max-width: 880px;
+}
+
+/* Drawing to Excel: sheet with balloons on the left, extracted data on the right */
+.active-card {
+  padding: var(--spacing-3);
+  background: var(--color-background-muted);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+}
+
+.upload-2d {
+  width: 240px;
+}
+
+.pane.xl-sheet {
+  flex: 1 1 0;
+}
+
+.pane.xl-data {
+  flex: 1.3 1 0;
+  background: var(--color-background-surface);
+}
+
+.dotted {
+  background-color: var(--color-background-body);
+  background-image: radial-gradient(var(--color-border-emphasized) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.is-marking {
+  cursor: crosshair;
+}
+
+.xl-summary,
+.xl-filters {
+  padding: var(--spacing-3) var(--spacing-4);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.xl-table {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Astryx's table wrapper fills its parent and clips vertically; let it grow so .xl-table scrolls the rows */
+.xl-table > [role='group'] {
+  height: auto;
+  flex: none;
+}
+
+.group-row td {
+  background: var(--color-background-muted);
+}
+
+.group-row.is-review td {
+  background: var(--color-warning-muted);
+}
+
+.dim-row.is-selected td {
+  background: var(--color-success-muted);
+}
+
+/* Small caps-style step labels from the design */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fixed {
+  flex: none;
+}
+
+.ribbon {
+  padding: var(--spacing-3) var(--spacing-6);
+  background: var(--color-background-surface);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: var(--spacing-4);
+}
+
+.step:first-child {
+  padding-inline-start: 0;
+}
+
+.step + .step {
+  border-inline-start: var(--border-width) solid var(--color-border);
+}
+
+.workspace {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+}
+
+/* Parts index: list, then optional sections, title block pinned last */
+.index {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 100%;
+  background: var(--color-background-surface);
+  border-inline-end: var(--border-width) solid var(--color-border);
+}
+
+.part-list {
+  max-height: 36vh;
+  overflow-y: auto;
+}
+
+.index-section {
+  padding-block-start: var(--spacing-3);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.title-block {
+  margin-block-start: auto;
+}
+
+.pane {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-background-body);
+}
+
+.pane + .pane {
+  border-inline-start: var(--border-width) solid var(--color-border);
+}
+
+.pane-body {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+
+/* The drawing sheet sits on drafting-film grid paper */
+.drafting-grid {
+  background-color: var(--color-background-surface);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-text-primary) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text-primary) 6%, transparent) 1px, transparent 1px);
+  background-size: var(--spacing-6) var(--spacing-6);
+}
+
+.ready {
+  color: var(--color-text-success);
+}
+
+.readout {
+  position: absolute;
+  inset-inline-start: var(--spacing-4);
+  inset-block-end: var(--spacing-4);
+  padding: var(--spacing-1) var(--spacing-3);
+  background: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-element);
+  pointer-events: none;
+}
+
+.viewer {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.viewer:active {
+  cursor: grabbing;
+}
+
+.viewer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sheet-viewport {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Placing GD&T: a click marks the point (a drag still pans). */
+.sheet-viewport.is-placing,
+.sheet-viewport.is-placing .sheet-inner text {
+  cursor: crosshair;
+}
+
+.sheet-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  box-shadow: var(--shadow-med);
+}
+
+/* Edit mode: every text can be clicked (edit) and dragged (move). */
+.is-editing .sheet-inner text[data-i] {
+  cursor: move;
+  touch-action: none;
+  fill: var(--color-text-accent);
+}
+
+.is-editing .sheet-inner text[data-i]:hover,
+.is-editing .sheet-inner text[data-i]:focus-visible {
+  fill: var(--color-accent);
+  text-decoration: underline;
+  outline: none;
+}
+
+.sheet-inner svg {
+  display: block;
+  text-rendering: geometricPrecision;
+  width: 100%;
+  height: auto;
+}
+
+
+.empty {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8);
+  pointer-events: none;
+}
+
+/* Narrow screens: ribbon steps, index and panes stack */
+@media (max-width: 1100px) {
+  .app,
+  .page-slot,
+  .page {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .ribbon,
+  .workspace {
+    flex-direction: column;
+  }
+
+  .workspace {
+    height: auto;
+  }
+
+  .step {
+    padding: var(--spacing-3) 0;
+  }
+
+  .step + .step {
+    border-inline-start: none;
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .index {
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+    border-inline-end: none;
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .pane {
+    min-height: 60vh;
+  }
+
+  .pane + .pane {
+    border-inline-start: none;
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+}
+
+/* Colour table: a block of the colour itself */
+.swatch {
+  width: var(--spacing-12);
+  height: var(--spacing-6);
+  flex: none;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+/* Grid & snap (SheetPreview): screen-width lines (non-scaling), in the preview only, never in the downloads */
+.sheet-inner .sheet-grid-minor {
+  stroke: var(--color-border);
+  stroke-width: 0.5px;
+}
+
+.sheet-inner .sheet-grid-major {
+  stroke: var(--color-border-strong);
+  stroke-width: 0.75px;
+}
+
+.sheet-inner .snap-guide {
+  stroke: var(--color-accent);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prt-to-2d",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "PrtTo2D/start.ps1", "-NoBrowser"],
+      "port": 8010
+    }
+  ]
+}
