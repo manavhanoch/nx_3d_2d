@@ -1,14 +1,9 @@
-# PRT to 2D
+# PRT to 2D: technical notes
+
+To download, install and use the program, see the [main README](../README.md).
 
 Reads Siemens NX `.prt` parts **without NX** and draws a colour-toleranced 2D mold drawing: SVG, DXF and PDF.
 The sheet generator and page are a copy of Drawing Studio's (branch `nx-drawing-engine`, commit d0ad2ce plus its uncommitted changes on 29 Dec 2026); the `.prt` reader is new.
-
-## Start
-
-Double-click `PRT to 2D.cmd`. Keep its window open while you use the app; closing it stops the app.
-
-Needs Python 3.12 and Bun. The first run installs the Python packages into `~/.prt-to-2d` and builds the page. The browser then opens http://localhost:8010:
-choose a `.prt` (or a `.zip` of them, or a STEP file), pick a tolerance mode and press **Generate 2D drawing**.
 
 ## How a .prt is read
 
@@ -25,7 +20,7 @@ choose a `.prt` (or a `.zip` of them, or a STEP file), pick a tolerance mode and
 - NX colour numbers are matched exactly to the colour table. A number with no rule gets no tolerance, and the page says so.
 - An assembly file has no shape of its own: upload its parts. Parts in a ZIP are not placed in the assembly.
 - Displayed bodies are recognised by their face count, so a small extra body may be a hidden one; the page warns.
-- Only NX can write a `_dwg.prt`, so that output is a package to run on a PC with NX (below).
+- Only NX can write a `_dwg.prt`: without NX on the app's PC, that output is a package to run on one that has it (below).
 
 ## Painting faces
 
@@ -61,7 +56,7 @@ Other sheets (STEP, a ZIP of parts, a part that fits no reference) are lines and
 
 After **Generate 2D drawing**, **PRT** has the NX on the app's PC make the sheet on show as `<part>_dwg.prt` and downloads it (`POST`, then `GET /api/nx-prt/{sid}/{stem}`).
 It is the app's own sheet at 1:1, so text edits, moved labels, GD&T and measured dimensions are in it. `backend/nx_sheet.py` draws it inside NX: the lines are curves shown
-in one view, every text is a note. Nothing in it is linked to the 3D part: after a change to the part, generate and press PRT again.
+in one view and every text is a note, except for the linked views and dimensions above. A sheet without those does not follow the 3D part: after a change, generate and press PRT again.
 NX is found by `UGII_BASE_DIR`, which its installer sets. Without NX there, the button downloads a ZIP (`GET /api/nx-package/{sid}/{stem}`): extract it on a PC with NX and double-click `MAKE_DRAWING.cmd`.
 
 `backend/nx_converter/` is the earlier converter, which made NX's own layout linked to the 3D part. The app no longer uses it.
